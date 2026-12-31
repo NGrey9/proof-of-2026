@@ -1,0 +1,27 @@
+{
+  "schemaVersion": "1.0.0",
+  "network": "solana-devnet",
+  "rpcEndpoint": "https://api.devnet.solana.com",
+  "programId": "MemoSq4gqABAXKb96qnH8TysNcWxMyWCqXgDLGmfcHr",
+  "attesterPublicKey": "3bJiVAAhUNZTw4WnDqXwvzs5gcDrtjCxGo7BoSg95Bqb",
+  "attesterExplorerUrl": "https://explorer.solana.com/address/3bJiVAAhUNZTw4WnDqXwvzs5gcDrtjCxGo7BoSg95Bqb?cluster=devnet",
+  "signature": "zRknUGhtDqACKDriLtqp1hoaHGonCWdiaASXEvhgGzRXMHu7CUZPv7kSQWYiPzs34EitD1kn4bNSEWJXPGnnGdD",
+  "explorerUrl": "https://explorer.solana.com/tx/zRknUGhtDqACKDriLtqp1hoaHGonCWdiaASXEvhgGzRXMHu7CUZPv7kSQWYiPzs34EitD1kn4bNSEWJXPGnnGdD?cluster=devnet",
+  "slot": 538932381,
+  "blockTime": 1798677691,
+  "blockTimeIso": "2026-12-31T00:41:31.000Z",
+  "confirmationStatus": "finalized",
+  "feeLamports": 5000,
+  "memo": "PROOFOF2026|NGrey9|merkle:4fc6489716404712c6312ac08e5709a23cf6a85b3ad1c9174c41ba6d1dbe9880|repos:66|prs:134",
+  "merkle": {
+    "algorithm": "RFC6962-SHA256",
+    "root": "4fc6489716404712c6312ac08e5709a23cf6a85b3ad1c9174c41ba6d1dbe9880",
+    "leafCount": 14,
+    "depth": 4
+  },
+  "archiveHandle": "NGrey9",
+  "archiveYear": 2026,
+  "reposCount": 66,
+  "prsCount": 134,
+  "verifiedAt": "2026-12-31T00:41:32.874Z"
+}

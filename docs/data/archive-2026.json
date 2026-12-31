@@ -1,0 +1,178 @@
+{
+  "schemaVersion": "1.0.0",
+  "year": 2026,
+  "handle": "NGrey9",
+  "displayName": "Nguyen Thanh Nhan",
+  "role": "Independent Systems & Security Tooling Engineer",
+  "location": "Quang Ngai, Vietnam",
+  "profileUrl": "https://github.com/NGrey9",
+  "generatedAt": "2026-12-31T00:40:00Z",
+  "narrative": "After months of private client automation delivery in Vietnam during Q1-Q3 2026, Q4 became a deliberate pivot to public, zero-dependency, local-first developer tools, on-chain security primitives, and open-source ecosystem contributions.",
+  "stats": {
+    "totalContributions": 650,
+    "commits": 413,
+    "activeOwnedRepos": 66,
+    "pullRequestsAuthored": 134,
+    "pullRequestsMerged": 31,
+    "activeDays": 24,
+    "peakDay": "2026-12-29",
+    "peakDayContributions": 149,
+    "runtimeDependencies": 0
+  },
+  "languages": {
+    "JavaScript": 34,
+    "TypeScript": 22,
+    "Python": 7,
+    "Rust": 1,
+    "HTML": 1,
+    "Other": 1
+  },
+  "monthly": {
+    "2026-01": 0,
+    "2026-02": 0,
+    "2026-03": 0,
+    "2026-04": 0,
+    "2026-05": 0,
+    "2026-06": 0,
+    "2026-07": 0,
+    "2026-08": 0,
+    "2026-09": 0,
+    "2026-10": 0,
+    "2026-11": 10,
+    "2026-12": 640
+  },
+  "milestones": [
+    {
+      "id": "anchorpulse",
+      "title": "AnchorPulse",
+      "category": "Solana & Web3",
+      "date": "2026-12-26",
+      "language": "TypeScript",
+      "repo": "https://github.com/NGrey9/anchorpulse",
+      "demo": "https://ngrey9.github.io/anchorpulse/",
+      "summary": "Zero-dependency Solana Anchor IDL diff engine, 8-rule static security pre-flight scanner, Ed25519 PDA blueprint generator, and native stdio MCP server.",
+      "impact": "Merged into TensorBlock & Hashgraph MCP registries"
+    },
+    {
+      "id": "stellargate-x402",
+      "title": "StellarGate x402",
+      "category": "Solana & Web3",
+      "date": "2026-12-27",
+      "language": "Rust",
+      "repo": "https://github.com/NGrey9/stellargate-x402",
+      "demo": "https://ngrey9.github.io/stellargate-x402/",
+      "summary": "Soroban Protocol 30 delegated AI agent spending-cap vault paired with a zero-dependency HTTP 402 payment proxy and stdio MCP server.",
+      "impact": "24 Rust vault security tests + live Testnet console"
+    },
+    {
+      "id": "pinfence",
+      "title": "PinFence",
+      "category": "AI & MCP Security",
+      "date": "2026-12-29",
+      "language": "TypeScript",
+      "repo": "https://github.com/NGrey9/pinfence",
+      "demo": "https://ngrey9.github.io/pinfence/",
+      "summary": "Local-first Node 24 MCP tool-poisoning scanner with stealth Unicode Tag-Block/BiDi decoding, SARIF 2.1.0 output, and SHA-256 mcp.lock.json rug-pull verification.",
+      "impact": "Zero-dep cryptographic tool-schema drift guard"
+    },
+    {
+      "id": "rowfence",
+      "title": "RowFence",
+      "category": "Infrastructure & DevSecOps",
+      "date": "2026-12-29",
+      "language": "TypeScript",
+      "repo": "https://github.com/NGrey9/rowfence",
+      "demo": "https://ngrey9.github.io/rowfence/",
+      "summary": "Offline PostgreSQL and Supabase Row-Level Security policy auditor, multi-tenant access matrix simulator, migration gate, and pgTAP test generator.",
+      "impact": "Catches silent multi-tenant RLS leaks pre-deploy"
+    },
+    {
+      "id": "hookguard",
+      "title": "HookGuard",
+      "category": "Infrastructure & DevSecOps",
+      "date": "2026-12-29",
+      "language": "TypeScript",
+      "repo": "https://github.com/NGrey9/hookguard",
+      "demo": "https://ngrey9.github.io/hookguard/",
+      "summary": "Zero-dependency webhook signature verifier covering 7 schemes, O(n) static handler security auditor, and SSRF-safe loopback chaos test runner.",
+      "impact": "Unified replay & timing-attack test bench"
+    },
+    {
+      "id": "burnclamp",
+      "title": "BurnClamp",
+      "category": "AI & MCP Security",
+      "date": "2026-12-29",
+      "language": "TypeScript",
+      "repo": "https://github.com/NGrey9/burnclamp",
+      "demo": "https://ngrey9.github.io/burnclamp/",
+      "summary": "Local-first BYOK AI agent FinOps circuit breaker with BigInt micro-USD context-bloat X-Ray, Luhn/MOD-97 DLP redactor, and SHA-256 SQLite WAL ledger.",
+      "impact": "Merged into awesome-claude-code-toolkit (2.9k stars)"
+    },
+    {
+      "id": "certcliff-2027",
+      "title": "CertCliff 2027",
+      "category": "Infrastructure & DevSecOps",
+      "date": "2026-12-26",
+      "language": "TypeScript",
+      "repo": "https://github.com/NGrey9/certcliff-2027",
+      "demo": "https://ngrey9.github.io/certcliff-2027/",
+      "summary": "CLI, MCP server, GitHub Action, and interactive readiness workbench for CA/B Forum SC-081v3 100-day TLS lifecycles and Chrome 164 CA distrust.",
+      "impact": "Prepares teams ahead of March 2027 TLS cliff"
+    },
+    {
+      "id": "bugsnap-mcp",
+      "title": "BugSnap MCP",
+      "category": "Browser QA & Automation",
+      "date": "2026-12-26",
+      "language": "JavaScript",
+      "repo": "https://github.com/NGrey9/bugsnap-mcp",
+      "demo": "https://ngrey9.github.io/bugsnap-mcp/",
+      "summary": "Local-first Chrome MV3 bug capture extension and stdio MCP server featuring 3-layer zero-leak secret and PII redaction for IDE coding agents.",
+      "impact": "Safe DOM/console/network snapshots for AI debugging"
+    },
+    {
+      "id": "euflow-einvoice",
+      "title": "EUFlow E-Invoice",
+      "category": "Compliance & Commerce",
+      "date": "2026-12-26",
+      "language": "TypeScript",
+      "repo": "https://github.com/NGrey9/euflow-einvoice",
+      "demo": "https://ngrey9.github.io/euflow-einvoice/",
+      "summary": "Open-core Germany 2027 EN 16931 B2B E-Rechnung (XRechnung 3.0.2 & ZUGFeRD 2.3) generator, client-side XML validator, GoBD ledger, and DATEV EXTF exporter.",
+      "impact": "100% browser-side EU B2B invoice compliance"
+    },
+    {
+      "id": "taoguard-subnet-kit",
+      "title": "TaoGuard Subnet Kit",
+      "category": "Solana & Web3",
+      "date": "2026-12-30",
+      "language": "JavaScript",
+      "repo": "https://github.com/NGrey9/taoguard-subnet-kit",
+      "demo": "https://ngrey9.github.io/taoguard-subnet-kit/",
+      "summary": "Zero-dependency Bittensor subnet developer toolkit: Yuma Consensus weight-copying simulator, Synapse/Axon wire auditor, and offline Strict-CSP workbench.",
+      "impact": "Deterministic consensus simulation in pure JS"
+    },
+    {
+      "id": "agent-trust-desk",
+      "title": "Agent Trust Desk",
+      "category": "AI & MCP Security",
+      "date": "2026-12-30",
+      "language": "JavaScript",
+      "repo": "https://github.com/NGrey9/agent-trust-desk",
+      "demo": "https://ngrey9.github.io/agent-trust-desk/",
+      "summary": "Open Agentic Web conformance workbench with a 14-rule manifest/MCP auditor, pure-SVG peer trust topology, and FIPS 180-4 SHA-256 drift ledger.",
+      "impact": "Verifiable two-agent trust topology"
+    },
+    {
+      "id": "upstream-oss-2026",
+      "title": "Upstream Open-Source PRs",
+      "category": "Open-Source Ecosystem",
+      "date": "2026-12-30",
+      "language": "TypeScript",
+      "repo": "https://github.com/NGrey9",
+      "demo": "https://github.com/weaviate/typescript-client/pull/555",
+      "summary": "134 pull requests authored and 31 merged across open-source SDKs and developer registries including bug fixes to Weaviate, Flagsmith, and Apify JS clients.",
+      "impact": "31 merged PRs + upstream TypeScript SDK fixes"
+    }
+  ]
+}

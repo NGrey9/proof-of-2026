@@ -1,0 +1,427 @@
+<!doctype html>
+<html lang="en">
+<head>
+  <meta charset="utf-8">
+  <meta name="viewport" content="width=device-width, initial-scale=1">
+  <meta http-equiv="Content-Security-Policy" content="default-src 'self'; script-src 'self'; style-src 'self'; img-src 'self' data: blob:; connect-src 'self' https://api.devnet.solana.com https://api.github.com; object-src 'none'; base-uri 'self'; form-action 'none';">
+  <meta name="description" content="ProofOf2026 — Cryptographically verifiable 2026 engineering archive anchored on Solana Devnet with RFC 6962 SHA-256 Merkle proofs and zero runtime dependencies.">
+  <meta name="theme-color" content="#090A0D">
+  <title>ProofOf2026 — On-Chain Verifiable Engineering Archive (Solana Devnet)</title>
+  <link rel="icon" type="image/svg+xml" href="./favicon.svg">
+  <link rel="stylesheet" href="./styles.css">
+</head>
+<body>
+  <a class="skip-link" href="#main-content">Skip to main content</a>
+
+  <header class="topbar" role="banner">
+    <div class="topbar-inner">
+      <a class="brand" href="#top" aria-label="ProofOf2026 home">
+        <svg class="brand-mark" width="26" height="26" viewBox="0 0 28 28" aria-hidden="true">
+          <rect x="1.5" y="1.5" width="25" height="25" rx="6" fill="#10131B" stroke="#2D3342" stroke-width="1.5" />
+          <circle cx="14" cy="14" r="7.5" fill="none" stroke="#14F195" stroke-width="1.5" stroke-dasharray="3 2" />
+          <circle cx="14" cy="14" r="3" fill="#EAB354" />
+          <circle cx="21" cy="9" r="1.6" fill="#9945FF" />
+          <circle cx="8" cy="19" r="1.6" fill="#14F195" />
+        </svg>
+        <span class="brand-name">ProofOf2026</span>
+        <span class="brand-tag">SOLANA DEVNET</span>
+      </a>
+
+      <nav class="topnav" aria-label="Primary sections">
+        <a href="#constellation-section">Constellation</a>
+        <a href="#velocity-section">Velocity</a>
+        <a href="#proof-section">Merkle Proof</a>
+        <a href="#forge-section">Forge Yours</a>
+        <a href="#poster-section">Poster</a>
+      </nav>
+
+      <div class="topbar-right">
+        <div id="nav-verify-pill" class="verify-pill is-pending" role="status" aria-live="polite">
+          <span class="pulse-dot" aria-hidden="true"></span>
+          <span id="nav-verify-text">Querying Solana Devnet…</span>
+        </div>
+        <a class="ghost-link" href="https://github.com/NGrey9/proof-of-2026" target="_blank" rel="noopener noreferrer">GitHub</a>
+      </div>
+    </div>
+  </header>
+
+  <main id="main-content" class="container">
+    <!-- HERO + LIVE ON-CHAIN ATTESTATION -->
+    <section id="top" class="hero">
+      <div class="hero-copy">
+        <div class="eyebrow">
+          <span class="eyebrow-chip">DEV NEW YEAR CHALLENGE · SOLANA</span>
+          <span class="eyebrow-meta">0 Runtime Deps · $0/mo Static · RFC 6962 SHA-256</span>
+        </div>
+        <h1 class="hero-title">
+          A year of shipped code,<br>
+          <span class="title-accent">sealed permanently on Solana.</span>
+        </h1>
+        <p id="hero-narrative" class="hero-subtitle">
+          Every shipped 2026 repository, commit cadence, and open-source milestone is hashed into a deterministic SHA-256 Merkle tree and anchored via SPL Memo v2 on Solana Devnet. Your browser independently queries live RPC to prove nothing was altered.
+        </p>
+
+        <div class="hero-actions">
+          <button id="btn-reverify" class="btn btn-primary" type="button">
+            Re-Verify Live Solana RPC
+          </button>
+          <a id="link-hero-explorer" class="btn btn-secondary" href="https://explorer.solana.com/?cluster=devnet" target="_blank" rel="noopener noreferrer">
+            Inspect on Solana Explorer
+          </a>
+          <a class="btn btn-ghost" href="#forge-section">
+            Try Your GitHub Handle
+          </a>
+        </div>
+      </div>
+
+      <aside class="attestation-card" aria-label="Live Solana Devnet verification status">
+        <div class="attest-head">
+          <div class="attest-title-group">
+            <span class="mono-label">LIVE ZERO-TRUST VERIFIER</span>
+            <h2 id="verify-headline" class="attest-headline">Connecting to api.devnet.solana.com…</h2>
+          </div>
+          <span id="verify-badge" class="status-badge is-pending">VERIFYING</span>
+        </div>
+
+        <p id="verify-detail" class="attest-detail">
+          Fetching confirmed transaction via JSON-RPC <code>getTransaction</code> and recomputing Web Crypto SHA-256 Merkle root locally.
+        </p>
+
+        <dl class="attest-grid">
+          <div class="attest-row">
+            <dt>Archive Owner</dt>
+            <dd id="meta-owner" class="mono">@NGrey9 · Nguyen Thanh Nhan</dd>
+          </div>
+          <div class="attest-row">
+            <dt>Confirmed Slot</dt>
+            <dd id="meta-slot" class="mono">Loading…</dd>
+          </div>
+          <div class="attest-row">
+            <dt>Block Time (UTC)</dt>
+            <dd id="meta-blocktime" class="mono">Loading…</dd>
+          </div>
+          <div class="attest-row">
+            <dt>RPC Latency / Fee</dt>
+            <dd id="meta-latency" class="mono">—</dd>
+          </div>
+          <div class="attest-row full">
+            <dt>Local Web Crypto Merkle Root</dt>
+            <dd class="hash-line">
+              <code id="meta-local-root" class="hash-code">Computing…</code>
+              <button class="copy-mini" type="button" data-copy-target="meta-local-root" aria-label="Copy local Merkle root">Copy</button>
+            </dd>
+          </div>
+          <div class="attest-row full">
+            <dt>On-Chain SPL Memo Payload</dt>
+            <dd class="hash-line">
+              <code id="meta-chain-memo" class="hash-code">Awaiting Solana Devnet RPC…</code>
+              <button class="copy-mini" type="button" data-copy-target="meta-chain-memo" aria-label="Copy on-chain SPL Memo">Copy</button>
+            </dd>
+          </div>
+          <div class="attest-row full">
+            <dt>Transaction Signature</dt>
+            <dd class="hash-line">
+              <code id="meta-signature" class="hash-code">—</code>
+              <a id="meta-explorer-link" class="mini-ext" href="https://explorer.solana.com/?cluster=devnet" target="_blank" rel="noopener noreferrer">Explorer</a>
+            </dd>
+          </div>
+        </dl>
+      </aside>
+    </section>
+
+    <!-- KPI STRIP -->
+    <section class="kpi-strip" aria-label="2026 Engineering Summary Metrics">
+      <article class="kpi-card">
+        <span class="kpi-label">2026 Contributions</span>
+        <strong id="kpi-contributions" class="kpi-value">650</strong>
+        <span id="kpi-contributions-sub" class="kpi-sub">413 commits · peak 149/day</span>
+      </article>
+      <article class="kpi-card">
+        <span class="kpi-label">Active Public Repos</span>
+        <strong id="kpi-repos" class="kpi-value">66</strong>
+        <span id="kpi-repos-sub" class="kpi-sub">TypeScript, JS, Python & Rust</span>
+      </article>
+      <article class="kpi-card">
+        <span class="kpi-label">Pull Requests Authored</span>
+        <strong id="kpi-prs" class="kpi-value">134</strong>
+        <span id="kpi-prs-sub" class="kpi-sub">31 merged into OSS ecosystems</span>
+      </article>
+      <article class="kpi-card">
+        <span class="kpi-label">Sealed Merkle Leaves</span>
+        <strong id="kpi-leaves" class="kpi-value">14</strong>
+        <span id="kpi-leaves-sub" class="kpi-sub">Depth 4 · 0 runtime deps</span>
+      </article>
+    </section>
+
+    <!-- INTERACTIVE CONSTELLATION + INCLUSION PROOF INSPECTOR -->
+    <section id="constellation-section" class="panel-section">
+      <div class="section-header">
+        <div>
+          <span class="mono-label">01 // ENGINEERING CONSTELLATION</span>
+          <h2 class="section-title">Interactive 2026 Milestone Map &amp; Merkle Inclusion Proofs</h2>
+        </div>
+        <div id="category-filters" class="filter-bar" role="group" aria-label="Filter milestones by engineering pillar"></div>
+      </div>
+
+      <div class="constellation-layout">
+        <div class="constellation-stage">
+          <div class="stage-caption">
+            <span>Select any star node (click or Tab + Enter) to inspect its SHA-256 Merkle inclusion branch to the Solana root.</span>
+            <span id="constellation-count" class="mono">12 milestones</span>
+          </div>
+          <svg id="constellation-svg" class="constellation-svg" viewBox="0 0 680 460" role="img" aria-label="Interactive SVG constellation of 2026 shipped milestones orbiting the SHA-256 Merkle root"></svg>
+        </div>
+
+        <aside id="milestone-inspector" class="inspector-card" aria-live="polite">
+          <div class="inspector-top">
+            <span id="insp-category" class="pill-tag">Solana &amp; Web3</span>
+            <span id="insp-date" class="mono muted">2026-12-26</span>
+          </div>
+          <h3 id="insp-title" class="inspector-title">Select a milestone</h3>
+          <p id="insp-summary" class="inspector-summary"></p>
+
+          <div class="inspector-meta-row">
+            <span class="meta-chip"><strong>Language:</strong> <span id="insp-lang">TypeScript</span></span>
+            <span class="meta-chip"><strong>Impact:</strong> <span id="insp-impact">—</span></span>
+          </div>
+
+          <div class="inspector-links">
+            <a id="insp-repo-link" class="btn btn-secondary btn-sm" href="https://github.com/NGrey9" target="_blank" rel="noopener noreferrer">View Repository</a>
+            <a id="insp-demo-link" class="btn btn-ghost btn-sm" href="https://github.com/NGrey9" target="_blank" rel="noopener noreferrer">Live Demo / PR</a>
+          </div>
+
+          <div class="inclusion-box">
+            <div class="inclusion-head">
+              <span class="mono-label">RFC 6962 INCLUSION PROOF</span>
+              <span id="insp-proof-badge" class="status-badge is-verified">VERIFIED</span>
+            </div>
+            <div class="leaf-hash-row">
+              <span class="muted">Leaf SHA-256 (<span id="insp-leaf-index">#2</span>)</span>
+              <code id="insp-leaf-hash" class="hash-code">—</code>
+            </div>
+            <ol id="insp-proof-steps" class="proof-steps" aria-label="Merkle sibling hashes from leaf to root"></ol>
+          </div>
+        </aside>
+      </div>
+    </section>
+
+    <!-- MONTHLY VELOCITY + LANGUAGE BREAKDOWN -->
+    <section id="velocity-section" class="panel-section">
+      <div class="section-header">
+        <div>
+          <span class="mono-label">02 // 2026 TELEMETRY</span>
+          <h2 class="section-title">Monthly Shipping Velocity &amp; Language Spectrum</h2>
+        </div>
+        <span id="velocity-peak-pill" class="mono peak-pill">Peak: Dec 2026 · 640 contributions</span>
+      </div>
+
+      <div class="velocity-grid">
+        <div class="subcard">
+          <div class="subcard-head">
+            <h3>Monthly Contribution Cadence (Jan – Dec 2026)</h3>
+            <span class="muted mono">Verified GitHub GraphQL / REST</span>
+          </div>
+          <svg id="velocity-svg" class="velocity-svg" viewBox="0 0 640 230" role="img" aria-label="2026 monthly GitHub contribution velocity bar chart"></svg>
+          <div id="heatmap-strip" class="heatmap-strip" aria-label="12-month shipping intensity heatmap"></div>
+        </div>
+
+        <div class="subcard">
+          <div class="subcard-head">
+            <h3>Language Distribution Across Active Repos</h3>
+            <span id="lang-total-label" class="muted mono">66 repos</span>
+          </div>
+          <div id="lang-bar" class="lang-stacked-bar" aria-hidden="true"></div>
+          <ul id="lang-list" class="lang-list"></ul>
+          <div class="reflection-note">
+            <span class="mono-label">ARCHIVAL NOTE</span>
+            <p id="velocity-note">
+              Q1–Q3 focused on private client automation in Quang Ngai, Vietnam. Q4 marked an intentional shift to public, zero-dependency open-source security &amp; Web3 engineering.
+            </p>
+          </div>
+        </div>
+      </div>
+    </section>
+
+    <!-- ON-CHAIN MERKLE TREE & PROTOCOL ANATOMY -->
+    <section id="proof-section" class="panel-section">
+      <div class="section-header">
+        <div>
+          <span class="mono-label">03 // CRYPTOGRAPHIC AUDIT</span>
+          <h2 class="section-title">Complete Merkle Leaf Ledger &amp; Zero-Dep Solana Protocol</h2>
+        </div>
+        <span class="mono muted">Program: MemoSq4gqABAXKb96qnH8TysNcWxMyWCqXgDLGmfcHr</span>
+      </div>
+
+      <div class="table-wrap">
+        <table class="ledger-table">
+          <thead>
+            <tr>
+              <th>Leaf</th>
+              <th>Kind</th>
+              <th>Entry</th>
+              <th>SHA-256 Digest (Domain 0x00)</th>
+              <th>Proof</th>
+            </tr>
+          </thead>
+          <tbody id="ledger-tbody"></tbody>
+        </table>
+      </div>
+    </section>
+
+    <!-- INTERACTIVE CUSTOM ARCHIVE FORGER + SOLANA TX INSPECTOR -->
+    <section id="forge-section" class="panel-section">
+      <div class="section-header">
+        <div>
+          <span class="mono-label">04 // INTERACTIVE SOLANA FORGER</span>
+          <h2 class="section-title">Generate Your Own 2026 Archive &amp; Inspect Solana Wire Bytes</h2>
+        </div>
+        <button id="btn-restore-ngrey9" class="btn btn-ghost btn-sm" type="button">
+          Restore NGrey9 Verified Devnet Archive
+        </button>
+      </div>
+
+      <div class="forge-grid">
+        <div class="subcard">
+          <div class="subcard-head">
+            <h3>1. Load Live GitHub 2026 Data</h3>
+            <span class="muted mono">Public GitHub REST API</span>
+          </div>
+          <form id="github-form" class="inline-form">
+            <label class="sr-only" for="github-handle-input">GitHub username</label>
+            <input id="github-handle-input" class="text-input" type="text" value="NGrey9" placeholder="Enter any GitHub username (e.g. torvalds)" maxlength="39" autocomplete="off">
+            <button id="btn-fetch-github" class="btn btn-primary" type="submit">Fetch Live GitHub 2026</button>
+          </form>
+          <p id="github-status" class="helper-text" role="status" aria-live="polite">
+            Currently viewing NGrey9's verified 2026 snapshot anchored on Solana Devnet. Enter any GitHub handle to generate a fresh archive live.
+          </p>
+
+          <hr class="divider">
+
+          <div class="subcard-head">
+            <h3>2. Add a Custom 2026 Milestone</h3>
+            <span class="muted mono">Recomputes Merkle Root Live</span>
+          </div>
+          <form id="milestone-form" class="milestone-form">
+            <div class="form-row">
+              <div class="field">
+                <label for="ms-title">Project / Milestone Title</label>
+                <input id="ms-title" class="text-input" type="text" placeholder="e.g. Shipped Rust CLI v2" maxlength="60" required>
+              </div>
+              <div class="field">
+                <label for="ms-category">Pillar</label>
+                <select id="ms-category" class="text-input">
+                  <option value="Solana &amp; Web3">Solana &amp; Web3</option>
+                  <option value="AI &amp; MCP Security">AI &amp; MCP Security</option>
+                  <option value="Infrastructure &amp; DevSecOps">Infrastructure &amp; DevSecOps</option>
+                  <option value="Browser QA &amp; Automation">Browser QA &amp; Automation</option>
+                  <option value="Open-Source Ecosystem">Open-Source Ecosystem</option>
+                </select>
+              </div>
+            </div>
+            <div class="form-row">
+              <div class="field">
+                <label for="ms-lang">Language</label>
+                <input id="ms-lang" class="text-input" type="text" value="TypeScript" maxlength="24">
+              </div>
+              <div class="field">
+                <label for="ms-impact">Key Metric / Impact</label>
+                <input id="ms-impact" class="text-input" type="text" placeholder="e.g. 0 deps, 100% CI pass" maxlength="70">
+              </div>
+            </div>
+            <div class="field">
+              <label for="ms-summary">Short Summary</label>
+              <input id="ms-summary" class="text-input" type="text" placeholder="What made this milestone matter in 2026?" maxlength="160" required>
+            </div>
+            <button class="btn btn-secondary" type="submit">Add Milestone &amp; Recompute Merkle Root</button>
+          </form>
+        </div>
+
+        <div class="subcard">
+          <div class="subcard-head">
+            <h3>3. Unsigned Solana SPL Memo Transaction Inspector</h3>
+            <span id="wallet-mode-pill" class="pill-tag">Zero-Wallet Mode</span>
+          </div>
+
+          <p class="helper-text">
+            Built directly in the browser using pure-JS Base58, Compact-u16, and Solana Legacy Message wire framing — zero <code>@solana/web3.js</code> bundle required.
+          </p>
+
+          <dl class="wire-meta">
+            <div>
+              <dt>SPL Memo Payload</dt>
+              <dd><code id="wire-memo-text" class="hash-code">—</code></dd>
+            </div>
+            <div class="wire-split">
+              <div>
+                <dt>Recent Devnet Blockhash</dt>
+                <dd><code id="wire-blockhash" class="mono">Fetching…</code></dd>
+              </div>
+              <div>
+                <dt>Wire Size</dt>
+                <dd><code id="wire-size" class="mono">—</code></dd>
+              </div>
+            </div>
+            <div>
+              <dt>Unsigned Transaction (Base64)</dt>
+              <dd class="wire-box-wrap">
+                <pre id="wire-base64" class="wire-pre">Preparing unsigned Solana transaction…</pre>
+                <button class="copy-mini" type="button" data-copy-target="wire-base64">Copy Base64</button>
+              </dd>
+            </div>
+            <div>
+              <dt>Compiled Message Bytes (Hex)</dt>
+              <dd class="wire-box-wrap">
+                <pre id="wire-hex" class="wire-pre">—</pre>
+                <button class="copy-mini" type="button" data-copy-target="wire-hex">Copy Hex</button>
+              </dd>
+            </div>
+          </dl>
+
+          <div class="wire-actions">
+            <button id="btn-refresh-blockhash" class="btn btn-secondary btn-sm" type="button">
+              Refresh Devnet Blockhash
+            </button>
+            <button id="btn-phantom-seal" class="btn btn-primary btn-sm" type="button">
+              Sign &amp; Seal with Phantom (Devnet)
+            </button>
+          </div>
+          <p id="wallet-status" class="helper-text" role="status" aria-live="polite"></p>
+        </div>
+      </div>
+    </section>
+
+    <!-- POSTER STUDIO -->
+    <section id="poster-section" class="panel-section">
+      <div class="section-header">
+        <div>
+          <span class="mono-label">05 // ARCHIVAL POSTER STUDIO</span>
+          <h2 class="section-title">Export Your Verifiable 2026 Cryptographic Broadsheet</h2>
+        </div>
+        <div class="poster-actions">
+          <button id="btn-download-svg" class="btn btn-secondary btn-sm" type="button">Download SVG Poster</button>
+          <button id="btn-download-png" class="btn btn-primary btn-sm" type="button">Download 2× PNG Poster</button>
+        </div>
+      </div>
+
+      <div class="poster-frame">
+        <div id="poster-preview" class="poster-preview" aria-label="Live preview of downloadable 2026 cryptographic archive poster"></div>
+      </div>
+    </section>
+  </main>
+
+  <footer class="footer" role="contentinfo">
+    <div class="container footer-inner">
+      <div>
+        <strong>ProofOf2026</strong> — Built solo by <a href="https://github.com/NGrey9" target="_blank" rel="noopener noreferrer">Nguyen Thanh Nhan (@NGrey9)</a> in Quang Ngai, Vietnam for the DEV New Year Challenge.
+      </div>
+      <div class="footer-links">
+        <a href="https://github.com/NGrey9/proof-of-2026" target="_blank" rel="noopener noreferrer">MIT Source</a>
+        <a id="footer-explorer-link" href="https://explorer.solana.com/?cluster=devnet" target="_blank" rel="noopener noreferrer">Devnet Proof</a>
+        <span class="mono muted">Strict CSP · Zero External Deps</span>
+      </div>
+    </div>
+  </footer>
+
+  <script type="module" src="./app.js"></script>
+</body>
+</html>

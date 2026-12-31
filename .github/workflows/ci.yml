@@ -1,0 +1,53 @@
+name: CI
+
+on:
+  push:
+    branches: [main]
+  pull_request:
+    branches: [main]
+  workflow_dispatch:
+
+permissions:
+  contents: read
+
+concurrency:
+  group: ${{ github.workflow }}-${{ github.ref }}
+  cancel-in-progress: true
+
+jobs:
+  test-and-verify:
+    name: Zero-Dep Node 24 Tests, Parity & Proof Verification (${{ matrix.os }})
+    runs-on: ${{ matrix.os }}
+    timeout-minutes: 10
+    strategy:
+      fail-fast: false
+      matrix:
+        os: [ubuntu-latest, windows-latest]
+
+    steps:
+      - name: Checkout repository (SHA-pinned)
+        uses: actions/checkout@de0fac2e4500dabe0009e67214ff5f5447ce83dd # v6.0.2
+        with:
+          persist-credentials: false
+
+      - name: Setup Node.js 24 (SHA-pinned)
+        uses: actions/setup-node@249970729cb0ef3589644e2896645e5dc5ba9c38 # v6.5.0
+        with:
+          node-version: "24"
+
+      - name: Syntax check browser and script modules
+        run: |
+          node --check docs/app.js
+          node --check src/merkle.mjs
+          node --check src/solana.mjs
+          node --check scripts/solana-devnet-proof.mjs
+          node --check scripts/verify-devnet-proof.mjs
+
+      - name: Run zero-dependency Node.js test suite
+        run: npm test
+
+      - name: Verify docs bundle parity, strict CSP, and zero-secret hygiene
+        run: npm run verify:docs
+
+      - name: Verify anchored Solana Devnet proof (offline cryptographic check)
+        run: node scripts/verify-devnet-proof.mjs --offline
