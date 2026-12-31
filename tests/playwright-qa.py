@@ -110,9 +110,13 @@ def audit_url(url: str, screenshot_path: Path | None, cover_copy_path: Path | No
         if local_root not in chain_memo:
             raise AssertionError("On-chain SPL Memo does not contain local Merkle root")
 
-        # Check desktop 1440x900 horizontal overflow
+        # Check desktop 1440x900 horizontal overflow (both documentElement AND body)
         desktop_overflow = page.evaluate(
-            "() => Math.max(0, document.documentElement.scrollWidth - document.documentElement.clientWidth)"
+            """() => Math.max(
+              0,
+              document.documentElement.scrollWidth - document.documentElement.clientWidth,
+              document.body.scrollWidth - window.innerWidth
+            )"""
         )
 
         # Capture crisp desktop screenshot while in verified NGrey9 Devnet state
@@ -154,12 +158,25 @@ def audit_url(url: str, screenshot_path: Path | None, cover_copy_path: Path | No
         if not poster_box or poster_box["width"] < 300 or poster_box["height"] < 150:
             raise AssertionError(f"Poster SVG did not render properly: {poster_box}")
 
-        # Check mobile 390x844 horizontal overflow
+        # Check mobile 390x844 horizontal overflow (documentElement, body, AND all visible elements)
         page.set_viewport_size({"width": 390, "height": 844})
         page.wait_for_timeout(200)
-        mobile_overflow = page.evaluate(
-            "() => Math.max(0, document.documentElement.scrollWidth - document.documentElement.clientWidth)"
+        mobile_audit = page.evaluate(
+            """() => {
+              const docOverflow = Math.max(0, document.documentElement.scrollWidth - document.documentElement.clientWidth);
+              const bodyOverflow = Math.max(0, document.body.scrollWidth - window.innerWidth);
+              const offenders = [];
+              for (const el of document.querySelectorAll('body *')) {
+                if (el.closest('.table-wrap, .wire-pre, .skip-link, svg')) continue;
+                const rect = el.getBoundingClientRect();
+                if (rect.width > 0 && rect.height > 0 && rect.right > 390.5) {
+                  offenders.push({ tag: el.tagName, id: el.id, cls: String(el.className || ''), right: Math.round(rect.right) });
+                }
+              }
+              return { docOverflow, bodyOverflow, maxOverflow: Math.max(docOverflow, bodyOverflow), offenders: offenders.slice(0, 10) };
+            }"""
         )
+        mobile_overflow = mobile_audit["maxOverflow"]
 
         csp_violations = page.evaluate("() => window.__cspViolations || []")
         browser.close()
@@ -177,6 +194,8 @@ def audit_url(url: str, screenshot_path: Path | None, cover_copy_path: Path | No
         "wire_base64_length": wire_b64_len,
         "desktop_1440_overflow_px": desktop_overflow,
         "mobile_390_overflow_px": mobile_overflow,
+        "mobile_390_body_scroll_overflow_px": mobile_audit["bodyOverflow"],
+        "mobile_390_offenders": mobile_audit["offenders"],
         "console_errors": console_errors,
         "console_warnings": console_warnings,
         "page_errors": page_errors,
@@ -190,8 +209,8 @@ def audit_url(url: str, screenshot_path: Path | None, cover_copy_path: Path | No
     failures = []
     if desktop_overflow > 0:
         failures.append(f"Desktop 1440x900 horizontal overflow: {desktop_overflow}px")
-    if mobile_overflow > 0:
-        failures.append(f"Mobile 390x844 horizontal overflow: {mobile_overflow}px")
+    if mobile_overflow > 0 or mobile_audit["offenders"]:
+        failures.append(f"Mobile 390x844 horizontal overflow: {mobile_overflow}px, offenders={mobile_audit['offenders']}")
     if console_errors:
         failures.append(f"Console errors: {console_errors}")
     if console_warnings:
